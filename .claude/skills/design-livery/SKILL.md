@@ -141,6 +141,8 @@ Small panel van (cab, sliding door, tailgate). Use `gridview.py ... --vehicle La
 
 ## Technique lessons
 
+- **Cutting letters out of word decals (lamas_postman_pat, Dec. 2026):** draw the word, then cover the unwanted letters with `GeomShape_01_002-rectangle` in the exact BASE PAINT colour. Pick words that start with (or contain) the letter: P = SEOGUIPO (`Recycle_29`), S = SERVICE (`_40`), T = TRANSPORT (`_39`), O = squeezed `GeomShape_01_007-ring`. Place glyphs from the thumbnail pixel columns in `decal_catalog/thumbs`: a 128 px column is `230*1.09*scale/128` cm wide and cap height is `0.97*230*scale*rows/128` (measured in renders; plain 230*scale put S/T 5-10 cm off). The cover colour must equal the base paint, so the design only works on that base. Draw covers before badges.
+
 - **Side projections paint everything inside their box, also horizontal surfaces** (deck floors, roofs, hood tops), from the edge to the centre line. Measured on Longhorn (calib1/calib5, Dec. 2026) and seen on Atlas (bed interior stripes). Draw top layers after side layers when the top must stay clean.
 
 - **Band length:** `stretch = L / (230 * scale)`. Scale gives thickness: `scale = T / 115`. Stretch is not the total length.

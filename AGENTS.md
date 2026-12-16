@@ -97,6 +97,8 @@ decals/
 | `trailer_tanko40_freedom250` | Trailer_Tanko40 | Matches golima freedom250 v2 | `#F5F6F2` | `trailer_tanko40_freedom250_v3.json` (10) |
 | `trailer_tanko40_gulf` | Trailer_Tanko40 | Matches golima gulf | `#8EC3E6` | `trailer_tanko40_gulf.json` (13) |
 | `trailer_tanko40_skrik` | Trailer_Tanko40 | "The Scream" (landscape) | `#2A4A8C` | `trailer_tanko40_skrik_v2.json` (25) |
+| `lamas_postman_pat` | Lamas | Postman Pat post van (red, gold stripe, "POST" cut from word decals, Jess the cat) | `#D6202A` | `lamas_postman_pat.json` (26) |
+
 
 - Tractor + trailer pairs (`golima_semi_X` / `trailer_tanko40_X`) share the palette and base paint.
   Change both together.
@@ -118,10 +120,10 @@ only, so no `gridview.py` support. `—` = not available.
 | `Golima_Semi` | 6x4 long-nose tractor with sleeper | full | `decals/reference/Golima_Semi/COORDINATES.md` | yes | `reference/Golima_Semi/calib/calib1-4.py` (template for new vehicles) | freedom250, gulf, skrik, acdc | Origin is behind the sleeper (everything is at negative x); back (yaw 0) paints nothing; front leaks ~340 cm back |
 | `Trailer_Tanko40` | 3-axle tank trailer | full | `decals/reference/Trailer_Tanko40/COORDINATES.md` | yes | `reference/Trailer_Tanko40/calib/calib1,3,4,5.py` | freedom250, gulf, skrik | End-cap layers wider than ±90 leak onto the sides; top paintable strip is only x ±50 |
 | `Longhorn_Rollback_UL` | 6x4 day-cab rollback (flatbed) tow truck | full | `decals/reference/Longhorn_Rollback_UL/COORDINATES.md` | yes | `reference/Longhorn_Rollback_UL/calib/calib1,3,4,5.py` | jul | Origin at deck front (cab at negative x); right exhaust at forward +95..+120; deck side is a 15 cm strip; side layers paint the deck floor; back (yaw 0) useless |
-
-Summaries of each vehicle are also in `SKILL.md` ("## <Vehicle>" sections). The registry says *what
 | `Lamas` | Small panel van (cab + sliding door + tailgate) | full | `decals/reference/Lamas/COORDINATES.md` | yes | `reference/Lamas/calib/calib1-4.py` | postman_pat | Origin mid-body (nose x -168, rear +174); wheel arches below y 63; dark side moulding y 82..88 unpaintable; back (yaw 0) streaks along both sides to x 0; front only leaks onto hood corners |
 
+
+Summaries of each vehicle are also in `SKILL.md` ("## <Vehicle>" sections). The registry says *what
 exists and where*; the SKILL.md sections and COORDINATES.md hold the numbers.
 
 ## Hard rules
