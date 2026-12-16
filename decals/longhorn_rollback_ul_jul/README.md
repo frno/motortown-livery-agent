@@ -30,7 +30,7 @@ The design is made for this color: gold, green and white should stand out clearl
 Edit `generate.py`, then run:
 
 ```bash
-python3 generate.py
+python generate.py
 node ../tools/shot.mjs longhorn_rollback_ul_jul.json preview/jul '#8c0a14'
 ```
 
@@ -38,15 +38,12 @@ See [`../README.md`](../README.md) for setup.
 
 ## Coordinates for Longhorn_Rollback_UL
 
-Measured in 41shots. `fwd` is the distance forward from the vehicle's origin.
+The rough notes that used to be here were made before the vehicle was calibrated. The measured numbers are
+now in [`../reference/Longhorn_Rollback_UL/COORDINATES.md`](../reference/Longhorn_Rollback_UL/COORDINATES.md)
+(Dec. 2026). Check renders with `python ..\tools\gridview.py preview\jul_Left.png left --vehicle Longhorn_Rollback_UL --palette ...`.
 
-- **Sides** (pitch 0): yaw 90 = left side, `x = -fwd`. Yaw 270 = right side, `x = +fwd`. `y` is height.
-  - Front bumper ≈ fwd 420. The door panel is about fwd 40–260 and y 100–190, with the window above y ≈ 190.
-  - The right side has an exhaust pipe behind the door, so the motif there must sit about 30–60 units further forward.
-- **Top** (pitch 270, yaw 0): `y` negative = forward, `x` positive = right side.
-  - The bed is about y −85 (front) to 720 (rear) and x ±115.
-- **Front** (pitch 0, yaw 180): the hood is at about y 195–200.
-- **Scale:** `decalScale 1` ≈ 230 units.
+Design notes that still apply:
 - `GeomShape_01_012-triangle` with roll 0 seen from above points **backward**. Use roll 180 to point forward.
-- From above, `stretch` narrows the width across. Therefore use a long band along the truck with roll 0 and low stretch, for example scale 2.4 and stretch 0.09.
-- The roof has a glass sunroof, and glass does not take decals.
+- The gold ribbon is a top band (roll 0, scale 2.4, stretch 0.09). It also runs down the hood nose.
+- The bow tails are kept short to stay off the dark unpaintable panel at the rear of the cab roof (an
+  earlier note called it a "glass sunroof"; see the Top section of COORDINATES.md).

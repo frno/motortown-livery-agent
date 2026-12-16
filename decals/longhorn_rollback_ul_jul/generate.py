@@ -16,7 +16,7 @@ def add(key, x, y, pitch, yaw, roll=0, scale=0.1, stretch=1.0, color=WHITE, flag
                        rotation=dict(pitch=pitch, yaw=yaw, roll=roll),
                        decalScale=scale, stretch=stretch, coverage=1, flags=flags))
 
-def top(key, fwd_y, side_x, **kw):          # seen from above: y negative = forward, x positive = right side
+def top(key, fwd_y, side_x, **kw):          # seen from above: y negative = forward, x positive = the truck's left side
     add(key, side_x, fwd_y, 270, 0, **kw)
 
 def side(key, fwd, y, which, **kw):          # fwd = distance forward (+ = toward the front bumper)

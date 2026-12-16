@@ -35,7 +35,7 @@ and a table of the word decals. The game has no letters, only whole words. See `
 1. Generate the JSON:
    ```bash
    cd decals/<design>
-   python3 generate.py
+   python generate.py
    ```
 2. Preview it in the [41shots livery editor](https://41shots.cc/livery/). The command takes five
    orthographic screenshots (Left/Right/Front/Back/Top) and one 3D screenshot:
@@ -55,6 +55,7 @@ For checking a render without looking at the image (useful for agents):
 - `tools/render.ps1 <dir> <json> <prefix> <#body>`: runs `shot.mjs` in the background and writes `<prefix>.done` when finished.
 - `tools/mcp_shot.mjs <json> <prefix> <#body>`: for agents with Playwright MCP instead of the npm package. Writes a `.mcp.js` file to run with the MCP `browser_run_code_unsafe` tool. See "Rendering via Playwright MCP" in `/AGENTS.md`.
 - `tools/render_queue.ps1 <dir> <#body> a.json:prefA b.json:prefB ...`: runs several renders one after another in the background and writes `queue.done` when all are finished.
+- `tools/validate.py [file.json ...]`: checks JSON against `decal.schema.json`, the 30-layer limit and that every `decalKey` is in the catalog. With no arguments it checks every design and calibration JSON.
 - `tools/gridview.py <image> left|right|front|back|top --palette "c=#00d6e6,..." [--vehicle Golima_Semi]`: shows the screenshot as a colour grid in decal coordinates (cm). Defaults to the Atlas calibration.
 - `tools/fitstripes.py <image> cols|rows red=-600 green=-500 ...`: finds coloured calibration stripes and computes px per cm and the origin.
 - `tools/measure.py`, `tools/blobs.py`: show where a colour ends up (in pixels).

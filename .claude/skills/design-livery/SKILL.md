@@ -36,7 +36,7 @@ Base new designs on `decals/longhorn_rollback_ul_jul/generate.py`, which has the
 
 ```bash
 cd decals/tools && npm install --no-bin-links    # once; the Windows mount has no symlinks
-cd ../<design> && python3 generate.py
+cd ../<design> && python generate.py
 node ../tools/shot.mjs <name>.json preview/<prefix> '#RRGGBB'   # body colour = planned base paint
 ```
 
@@ -64,13 +64,13 @@ A proven 4-step recipe is in `decals/reference/Golima_Semi/calib/calib1-4.py`. C
 
 Queue several renders with `tools/render_queue.ps1 <dir> '#151515' a.json:pa b.json:pb` (it runs them one at a time and writes `queue.done`). Then add the vehicle to `CALS` in `tools/gridview.py`, write `decals/reference/<Vehicle>/COORDINATES.md`, add a `## <Vehicle>` section below, and add or update its row in the Vehicle registry in `/AGENTS.md`.
 
-## Coordinate conventions (from Longhorn calibration; verify per vehicle)
+## Coordinate conventions (same on all four measured vehicles; verify per vehicle)
 
 - **Position x** is the viewer's right when looking along the projection:
   - yaw 90 (left side): `x = -fwd`
   - yaw 270 (right side): `x = +fwd`
   - y is height.
-- **Top** (pitch 270, yaw 0): y negative = forward, x positive = vehicle's right side.
+- **Top** (pitch 270, yaw 0): y negative = forward, x positive = vehicle's **left** side (confirmed on Longhorn calib5, Dec. 2026: a top marker at x=+60 lands on the half the left side paints; the early "right side" note was wrong).
 - **Front:** yaw 180.
 - **Scale:** `decalScale 1` ≈ 230 units. Numbers at 0.12 are too small to see in screenshots.
 - `roll` rotates the decal. `stretch` changes the aspect ratio. For a snowflake, use 3 thin rectangles (`stretch 0.09`) at roll 0/60/120.
@@ -118,7 +118,21 @@ Three-axle cylindrical tank trailer. Use `gridview.py ... --vehicle Trailer_Tank
 - Top (pitch 270): top y uses the same numbers as side x. Dark walkway grates at x ±(55..95) are unpaintable; the paintable centre strip is x ±50. Manholes are at y≈-315, +40, +390. Top bands wider than ±60 wrap down the sides.
 - Order: end caps (±90) → sides → narrow top.
 
+## Longhorn_Rollback_UL (measured; see `decals/reference/Longhorn_Rollback_UL/COORDINATES.md`)
+
+6x4 day-cab rollback tow truck with a long flatbed. Use `gridview.py ... --vehicle Longhorn_Rollback_UL`.
+
+- Origin x=0 is at the front of the flatbed (behind the headache rack). Cab at negative x (yaw 90): bumper x≈-405, cab rear x≈-90. Deck x≈-40..+760.
+- Sides (yaw 90): hood side x -395..-250 (y 110..195), door x -260..-100 (y 105..195, window y≈195-262), cab rear corner x -140..-90 (up to y≈285). Good cab band: y≈110-190. The deck side is only a 15 cm strip (y 117..132), so that is the only full-length band.
+- **Right-side exhaust stack** at forward ≈ +95..+120 is unpaintable. The door handle (x≈-175, y≈140) too.
+- **Side layers paint the deck floor / roof / hood top** across their half whenever their height range covers those surfaces (deck floor y≈117..135). Put top layers after the side layers if the deck must look clean.
+- Front (yaw 180): grille ±62 and headlights unpaintable; paint the hood nose (±85, y 160..195) and fender fronts. A wide front field leaks back to x≈-250 on the sides → draw front layers before the sides, or keep them within ±60.
+- Back (yaw 0) is useless (only streaks along the deck). Top (pitch 270): deck floor y -50..+760, x ±112 (the big canvas). Cab roof/hood read ~50/25 cm too far forward in the top grid (perspective).
+- Order: front → sides → top.
+
 ## Technique lessons
+
+- **Side projections paint everything inside their box, also horizontal surfaces** (deck floors, roofs, hood tops), from the edge to the centre line. Measured on Longhorn (calib1/calib5, Dec. 2026) and seen on Atlas (bed interior stripes). Draw top layers after side layers when the top must stay clean.
 
 - **Band length:** `stretch = L / (230 * scale)`. Scale gives thickness: `scale = T / 115`. Stretch is not the total length.
 - **Flags 14** mirror to the opposite side geometrically: front stays front, so arrows and symmetric shapes work. Cluster rule: left side uses `CL+du`, right side `-CL+du`.

@@ -5,6 +5,10 @@
   "required": ["decal"],
   "additionalProperties": false,
   "properties": {
+    "vehicleKey": {
+      "type": "string",
+      "description": "MotorTown vehicle key, e.g. Golima_Semi. Written by every generate.py; 41shots uses it to pick the vehicle on import"
+    },
     "decal": {
       "type": "object",
       "required": ["decalLayers"],

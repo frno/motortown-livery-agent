@@ -1,7 +1,8 @@
 """Shows a 41shots screenshot as a grid in decal coordinates (cm).
 
   python gridview.py <image.png> <view> --palette "c=#00d6e6,M=#ff2a8a,..." [--dx 10] [--dy 8]
-                     [--vehicle Atlas_8x4_Dump|Golima_Semi]   (default: Atlas_8x4_Dump)
+                     [--vehicle Atlas_8x4_Dump|Golima_Semi|Trailer_Tanko40|Longhorn_Rollback_UL]
+                     (default: Atlas_8x4_Dump)
 
 view: left | right | front | back | top
   left/right: columns = position x as written for yaw 90 (left side, x = -forward),
@@ -17,7 +18,7 @@ import argparse
 import numpy as np
 from PIL import Image
 
-# px = X0 + sx * u, py = Y0 - sy * v (u = kolonnekoordinat, v = radkoordinat)
+# px = X0 + sx * u, py = Y0 - sy * v (u = column coordinate, v = row coordinate)
 # One calibration per vehicle (measured, see decals/reference/<Vehicle>/COORDINATES.md).
 CALS = {
     "Atlas_8x4_Dump": {
@@ -46,6 +47,17 @@ CALS = {
         "front": dict(X0=874.4, sx=2.764, Y0=1215.7, sy=2.747, u=(-130, 130), v=(400, 140)),
         "back":  dict(X0=874.4, sx=2.70, Y0=1205, sy=2.695, u=(-130, 130), v=(400, 140)),
         "top":   dict(X0=903.4, sx=-1.168, Y0=644.1, sy=1.127, u=(-620, 680), v=(130, -130)),
+    },
+    # Longhorn_Rollback_UL (measured with decals/reference/Longhorn_Rollback_UL/calib, Dec. 2026).
+    # Sides: one fit over cab + deck (deviation <= ±5 px ≈ ±4 cm). Top: fitted on the deck plane; the cab
+    # roof/hood sit higher and appear ~20-60 px further right (forward). Front: strong perspective, fitted to
+    # the bumper/fender plane, valid for y <= ~180 only. Back: rough (only the deck rear edge takes paint).
+    "Longhorn_Rollback_UL": {
+        "left":  dict(X0=643.4, sx=1.256, Y0=851.2, sy=1.234, u=(-430, 790), v=(330, 0)),
+        "right": dict(X0=1107.8, sx=-1.254, Y0=851.2, sy=1.234, u=(-430, 790), v=(330, 0)),
+        "front": dict(X0=874.5, sx=3.6, Y0=1223, sy=3.56, u=(-130, 130), v=(200, 30)),
+        "back":  dict(X0=875.1, sx=3.09, Y0=1157, sy=3.09, u=(-140, 140), v=(160, 90)),
+        "top":   dict(X0=1079.8, sx=-1.1052, Y0=655.3, sy=1.105, u=(-430, 790), v=(140, -140)),
     },
 }
 

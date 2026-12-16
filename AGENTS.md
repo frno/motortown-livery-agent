@@ -79,6 +79,7 @@ decals/
     Atlas_8x4_Dump/            # COORDINATES.md, skin*.txt (sample in-game skins), calib/
     Golima_Semi/               # COORDINATES.md, calib/ (calib1-5 .py/.json + renders)
     Trailer_Tanko40/           # COORDINATES.md, calib/
+    Longhorn_Rollback_UL/      # COORDINATES.md, calib/
   <vehiclekey_lowercase>_<theme>/   # one design per folder (see the index)
 ```
 
@@ -115,7 +116,7 @@ only, so no `gridview.py` support. `—` = not available.
 | `Atlas_8x4_Dump` | 8x4 dump truck | full | `decals/reference/Atlas_8x4_Dump/COORDINATES.md` | yes | `reference/Atlas_8x4_Dump/calib/calib1-4.py` | cyberpunk, neon_horizon | Cab glass y≈209-279; fog lamps and tailgate rects unpaintable; floor lines must end before y≈400 |
 | `Golima_Semi` | 6x4 long-nose tractor with sleeper | full | `decals/reference/Golima_Semi/COORDINATES.md` | yes | `reference/Golima_Semi/calib/calib1-4.py` (template for new vehicles) | freedom250, gulf, skrik | Origin is behind the sleeper (everything is at negative x); back (yaw 0) paints nothing; front leaks ~340 cm back |
 | `Trailer_Tanko40` | 3-axle tank trailer | full | `decals/reference/Trailer_Tanko40/COORDINATES.md` | yes | `reference/Trailer_Tanko40/calib/calib1,3,4,5.py` | freedom250, gulf, skrik | End-cap layers wider than ±90 leak onto the sides; top paintable strip is only x ±50 |
-| `Longhorn_Rollback_UL` | Rollback tow truck | partial | "Coordinates" section in `decals/longhorn_rollback_ul_jul/README.md` | — | — | jul | Glass sunroof; exhaust behind the right door; needs a full calibration before new designs |
+| `Longhorn_Rollback_UL` | 6x4 day-cab rollback (flatbed) tow truck | full | `decals/reference/Longhorn_Rollback_UL/COORDINATES.md` | yes | `reference/Longhorn_Rollback_UL/calib/calib1,3,4,5.py` | jul | Origin at deck front (cab at negative x); right exhaust at forward +95..+120; deck side is a 15 cm strip; side layers paint the deck floor; back (yaw 0) useless |
 
 Summaries of each vehicle are also in `SKILL.md` ("## <Vehicle>" sections). The registry says *what
 exists and where*; the SKILL.md sections and COORDINATES.md hold the numbers.
@@ -164,9 +165,10 @@ Script patterns to reuse. Copy them; do not import across folders. Each script i
 cd C:\Development\motortown-livery-agent\decals\tools
 node preflight.mjs
 
-# generate
+# generate + validate
 cd ..\<design>
 python generate.py
+python ..\tools\validate.py <name>.json
 
 # render in the background (1-5 min, longer than a tool-call timeout), then poll for the .done file
 powershell -File ..\tools\render.ps1 . <name>.json preview\<prefix> '#RRGGBB'
@@ -188,6 +190,7 @@ when you finish (they are git-ignored anyway).
 | `shot.mjs <json> <prefix> <#body>` | Imports into 41shots and saves the 3D page + 5 orthographic shots |
 | `render.ps1`, `render_queue.ps1` | Run `shot.mjs` detached and write `.done` markers |
 | `mcp_shot.mjs <json> <prefix> <#body>` | Writes a `.mcp.js` file for the Playwright MCP `browser_run_code_unsafe` (same flow as `shot.mjs`). Keep the two in sync |
+| `validate.py [files]` | Checks design/calib JSON against `decal.schema.json`, the 30-layer limit and `catalog.json` keys. No args = all files |
 | `gridview.py` | Screenshot → ASCII grid in decal cm coordinates. The vehicle must be in `CALS` |
 | `ascii_view.py` | Screenshot → ASCII by palette, or `--stats` for the dominant colours |
 | `fitstripes.py` | Fits px↔cm from coloured calibration stripes (gives the `CALS` numbers) |
@@ -213,7 +216,7 @@ when you finish (they are git-ignored anyway).
 
 - **Use `python`, not `python3`.** `python` is 3.9 with numpy + Pillow. `python3` is 3.14 *without*
   numpy/Pillow, so the analysis tools fail with it. The `generate.py` scripts are stdlib-only and run with either.
-  SKILL.md and the READMEs say `python3` because they were written on a Linux mount.
+  All docs use `python`. Write `python` in new docs too.
 - Node 24 is available. `decals/tools` is an ES module package (`"type": "module"`).
 - The shell is PowerShell, and `render.ps1` uses `cmd.exe /c` internally. Put `'#RRGGBB'` in single quotes.
 - `shot.mjs` needs internet access. 41shots is in beta, so its DOM ids (`#importBtn`, `#importbox`,
@@ -222,8 +225,6 @@ when you finish (they are git-ignored anyway).
 
 ## Known inconsistencies (do not "fix" these silently)
 
-- `decal.schema.json` has `additionalProperties: false` at the root and only allows `decal`, but every
-  design JSON also has `vehicleKey`. Validate only the `decal` part, or ask the user before changing the schema.
 - `catalog-sheets.mjs` has a stale hard-coded path (`/c/Development/motortown-decal-tool/...`). Fix the
   path before you run it.
 - Older designs use preview prefixes like `jul`/`final`; newer ones use `v1`/`r2`/`v3b`. Each design's
