@@ -130,6 +130,15 @@ Three-axle cylindrical tank trailer. Use `gridview.py ... --vehicle Trailer_Tank
 - Back (yaw 0) is useless (only streaks along the deck). Top (pitch 270): deck floor y -50..+760, x ±112 (the big canvas). Cab roof/hood read ~50/25 cm too far forward in the top grid (perspective).
 - Order: front → sides → top.
 
+## Lamas (measured; see `decals/reference/Lamas/COORDINATES.md`)
+
+Small panel van (cab, sliding door, tailgate). Use `gridview.py ... --vehicle Lamas`.
+
+- Origin x=0 is mid-body (on the sliding door). Left side (yaw 90): nose x≈-168, cab door -139..-36 (window y 122..160), sliding door -27..69, rear side panel 70..164, rear x≈+174. Roof y≈184. Side scale 4.385 px/cm.
+- Wheel arches y<63 (x -108..-53 and 82..133). A dark moulding strip at y 82..88 over x 70..164 does not take paint. Full-length band height: y≈64..100.
+- Back (yaw 0) paints the tailgate **and streaks along both sides from the rear to x=0**. Front (yaw 180) only leaks onto the hood corners/A-pillars, not the doors.
+- Postman Pat design: `decals/lamas_postman_pat/` (red `#D6202A`).
+
 ## Technique lessons
 
 - **Side projections paint everything inside their box, also horizontal surfaces** (deck floors, roofs, hood tops), from the edge to the centre line. Measured on Longhorn (calib1/calib5, Dec. 2026) and seen on Atlas (bed interior stripes). Draw top layers after side layers when the top must stay clean.

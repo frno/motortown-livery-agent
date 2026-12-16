@@ -59,6 +59,18 @@ CALS = {
         "back":  dict(X0=875.1, sx=3.09, Y0=1157, sy=3.09, u=(-140, 140), v=(160, 90)),
         "top":   dict(X0=1079.8, sx=-1.1052, Y0=655.3, sy=1.105, u=(-430, 790), v=(140, -140)),
     },
+    # Lamas (measured with decals/reference/Lamas/calib, Dec. 2026). Small van, origin mid-body: front nose x=-168,
+    # rear x=+175 (yaw 90), roof y~182. Sides: fitted on the door line (deviation <= ~3 px). Front/back: fitted on
+    # the bumper/grille plane (front y 75..125 only; the windshield is slanted, so higher up the scale drops to ~3.9).
+    # Top: perspective, fitted on the roof plane (approximate; width scale ~4.6, length scale ~4.05).
+    "Lamas": {
+        "left":  dict(X0=873.4, sx=4.385, Y0=1114.4, sy=4.36, u=(-175, 180), v=(190, 0)),
+        "right": dict(X0=875.0, sx=-4.385, Y0=1114.4, sy=4.36, u=(-175, 180), v=(190, 0)),
+        "front": dict(X0=874.5, sx=5.38, Y0=1200, sy=5.14, u=(-80, 80), v=(150, 30)),
+        "back":  dict(X0=874.5, sx=5.42, Y0=1220, sy=5.38, u=(-80, 80), v=(200, 30)),
+        "top":   dict(X0=876.0, sx=-4.05, Y0=636.0, sy=4.17, u=(-175, 180), v=(80, -80)),
+    },
+
 }
 
 
