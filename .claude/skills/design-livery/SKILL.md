@@ -7,6 +7,12 @@ description: Design a themed MotorTown livery (decal JSON) for a given vehicleKe
 
 The user gives a vehicle (for example `{"vehicleKey":"Longhorn_Rollback_UL","decal":{"decalLayers":[]}}`) and a theme. Produce a tested design, then tell the user which **base paint** to use in-game.
 
+**Step 0:** run `cd decals/tools && node preflight.mjs`. It must print `READY` (Playwright + Chromium, python with numpy/Pillow, access to 41shots). Apply the fixes it prints. If it still fails but you have Playwright MCP (`browser_run_code_unsafe`), render with `tools/mcp_shot.mjs` (see "Rendering via Playwright MCP" in `/AGENTS.md`). Otherwise stop and tell the user instead of designing without renders.
+
+**Then** check the vehicle in the **Vehicle registry** in `/AGENTS.md`. If the vehicle is missing or `partial`, calibrate it (see "Calibrating a new vehicle") before you design, or tell the user that the placement is unverified.
+
+**This skill is a living document.** When you learn something (a coordinate, a leak, a scale formula, a decal quirk), add it here in the right section, or fix the wrong text, in the same change. Also update the registry row in `/AGENTS.md`. Follow "Keeping knowledge current" in `/AGENTS.md`.
+
 ## Output layout (required)
 
 ```
@@ -56,7 +62,7 @@ A proven 4-step recipe is in `decals/reference/Golima_Semi/calib/calib1-4.py`. C
 3. Draw colour-coded stripes for scale and origin. Measure them with `tools/fitstripes.py <png> cols|rows red=-600 green=-500 ...`.
 4. Paint each projection alone to see where it leaks.
 
-Queue several renders with `tools/render_queue.ps1 <dir> '#151515' a.json:pa b.json:pb` (it runs them one at a time and writes `queue.done`). Then add the vehicle to `CALS` in `tools/gridview.py`.
+Queue several renders with `tools/render_queue.ps1 <dir> '#151515' a.json:pa b.json:pb` (it runs them one at a time and writes `queue.done`). Then add the vehicle to `CALS` in `tools/gridview.py`, write `decals/reference/<Vehicle>/COORDINATES.md`, add a `## <Vehicle>` section below, and add or update its row in the Vehicle registry in `/AGENTS.md`.
 
 ## Coordinate conventions (from Longhorn calibration; verify per vehicle)
 
@@ -138,3 +144,5 @@ The full list comes from the palette in 41shots (`#palette [title]`). **A full s
 ## Finish
 
 Report the base paint (hex + RGB) and summarise the motifs, with the layer count, to the user.
+
+Before you report, update the knowledge files: new lessons go in this skill, coordinates go in `COORDINATES.md`, and the Vehicle registry and Design index go in `/AGENTS.md`. Tell the user which ones you updated.
