@@ -90,7 +90,7 @@ decals/
 | `longhorn_rollback_ul_jul` | Longhorn_Rollback_UL | Christmas | `#8C0A14` | `longhorn_rollback_ul_jul.json` (30) |
 | `atlas_8x4_dump_cyberpunk` | Atlas_8x4_Dump | Cyberpunk "OEDO LOGISTICS" | `#0B0B12` | `atlas_8x4_dump_cyberpunk.json` (29) |
 | `atlas_8x4_dump_neon_horizon` | Atlas_8x4_Dump | Synthwave | `#120A2A` | `atlas_8x4_dump_neon_horizon.json` (30) |
-| `golima_semi_acdc` | Golima_Semi | AC/DC logo (AC + bolt + DC) | `#0A0A0C` | `golima_semi_acdc_v2.json` (20; v1 has 30) |
+| `golima_semi_acdc` | Golima_Semi | AC/DC logo (AC + bolt + DC) | `#0A0A0C` | `golima_semi_acdc_v3.json` (28; v1 30, v2 20) |
 | `golima_semi_freedom250` | Golima_Semi | Red/white/blue stripes | `#F5F6F2` | `golima_semi_freedom250_v2.json` (20) |
 | `golima_semi_gulf` | Golima_Semi | Gulf racing | `#8EC3E6` | `golima_semi_gulf.json` (18) |
 | `golima_semi_skrik` | Golima_Semi | "The Scream" (portrait) | `#2A4A8C` | `golima_semi_skrik_v2.json` (25) |
