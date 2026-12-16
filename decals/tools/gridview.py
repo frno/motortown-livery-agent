@@ -1,0 +1,112 @@
+"""Shows a 41shots screenshot as a grid in decal coordinates (cm).
+
+  python gridview.py <image.png> <view> --palette "c=#00d6e6,M=#ff2a8a,..." [--dx 10] [--dy 8]
+                     [--vehicle Atlas_8x4_Dump|Golima_Semi]   (default: Atlas_8x4_Dump)
+
+view: left | right | front | back | top
+  left/right: columns = position x as written for yaw 90 (left side, x = -forward),
+              also for right (mirrored decals have the same x numbers). Rows = height y.
+  front/back: columns = x (viewer-right), rows = y.
+  top:        columns = length-y (negative = forward), rows = sideways x (+ = the truck's left).
+The colors in the palette are given as they are in the JSON; lighting differences are handled by comparing
+normalized colors (chromaticity) and brightness separately.
+'_' = background, '.' = dark (base paint/shadow), '?' = unknown.
+"""
+import argparse
+
+import numpy as np
+from PIL import Image
+
+# px = X0 + sx * u, py = Y0 - sy * v (u = kolonnekoordinat, v = radkoordinat)
+# One calibration per vehicle (measured, see decals/reference/<Vehicle>/COORDINATES.md).
+CALS = {
+    "Atlas_8x4_Dump": {
+        "left":  dict(X0=894, sx=1.684, Y0=956.8, sy=1.684, u=(-470, 450), v=(345, 0)),
+        "right": dict(X0=894, sx=-1.684, Y0=956.8, sy=1.684, u=(-470, 450), v=(345, 0)),
+        "front": dict(X0=875, sx=3.15, Y0=1220, sy=3.15, u=(-140, 140), v=(340, 0)),
+        "back":  dict(X0=875, sx=2.92, Y0=1175, sy=2.92, u=(-140, 140), v=(340, 30)),
+        "top":   dict(X0=858.6, sx=-1.3525, Y0=657, sy=1.3525, u=(-480, 460), v=(150, -150)),
+    },
+    # Golima_Semi (measured with decals/reference/Golima_Semi/calib, Dec. 2026). The views have some
+    # perspective: the sides are fitted over hood, cab and sleeper (deviation ≤ ±4 px ≈ 2-3 cm).
+    # Front is fitted to the fender fronts (closest to the camera); further back (windshield) the scale is ~1.8.
+    # Back: yaw 0 paints nothing on this vehicle, so the back view only shows side/top leakage.
+    "Golima_Semi": {
+        "left":  dict(X0=1184.4, sx=1.594, Y0=958.9, sy=1.69, u=(-660, 300), v=(360, 0)),
+        "right": dict(X0=561.2, sx=-1.594, Y0=958.9, sy=1.69, u=(-660, 300), v=(360, 0)),
+        "front": dict(X0=875, sx=3.02, Y0=1189, sy=3.02, u=(-140, 140), v=(300, 0)),
+        "back":  dict(X0=875, sx=1.67, Y0=970, sy=1.75, u=(-150, 150), v=(320, 100)),
+        "top":   dict(X0=556.2, sx=-1.6165, Y0=643.8, sy=1.62, u=(-660, 300), v=(150, -150)),
+    },
+    # Trailer_Tanko40 (measured with decals/reference/Trailer_Tanko40/calib, Dec. 2026).
+    # Sides: deviation ≤ ±2.3 px (±2 cm). Front/back: measured in the end caps' plane.
+    "Trailer_Tanko40": {
+        "left":  dict(X0=845.7, sx=1.168, Y0=880.3, sy=1.11, u=(-620, 680), v=(420, 120)),
+        "right": dict(X0=903.4, sx=-1.168, Y0=880.3, sy=1.11, u=(-620, 680), v=(420, 120)),
+        "front": dict(X0=874.4, sx=2.764, Y0=1215.7, sy=2.747, u=(-130, 130), v=(400, 140)),
+        "back":  dict(X0=874.4, sx=2.70, Y0=1205, sy=2.695, u=(-130, 130), v=(400, 140)),
+        "top":   dict(X0=903.4, sx=-1.168, Y0=644.1, sy=1.127, u=(-620, 680), v=(130, -130)),
+    },
+}
+
+
+def hex2rgb(h):
+    h = h.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], dtype=float)
+
+
+def classify(px, pal):
+    if abs(px[0] - 56) < 6 and abs(px[1] - 56) < 6 and abs(px[2] - 56) < 6:
+        return "_"
+    m = px.max()
+    if m < 34:
+        return "."
+    best, bd = "?", 1e9
+    for ch, rgb in pal:
+        rm = rgb.max()
+        if rm < 70:          # dark palette colors: compare directly (with brightness factor ~0.7)
+            d = np.abs(px - rgb * 0.75).sum() * 2.0
+        else:
+            d = np.abs(px / m - rgb / rm).sum() * 120 + abs(np.log((m + 1) / (rm * 0.72 + 1))) * 60
+        if d < bd:
+            best, bd = ch, d
+    return best if bd < 90 else "?"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("image")
+    ap.add_argument("view", choices=["left", "right", "front", "back", "top"])
+    ap.add_argument("--palette", required=True)
+    ap.add_argument("--vehicle", default="Atlas_8x4_Dump", choices=CALS.keys())
+    ap.add_argument("--dx", type=float, default=10)
+    ap.add_argument("--dy", type=float, default=8)
+    ap.add_argument("--u", default="")
+    ap.add_argument("--v", default="")
+    a = ap.parse_args()
+    c = CALS[a.vehicle][a.view]
+    arr = np.asarray(Image.open(a.image).convert("RGB")).astype(float)
+    h, w = arr.shape[:2]
+    pal = [(s.split("=")[0], hex2rgb(s.split("=")[1])) for s in a.palette.split(",")]
+    u0, u1 = (float(t) for t in a.u.split(",")) if a.u else c["u"]
+    v0, v1 = (float(t) for t in a.v.split(",")) if a.v else c["v"]
+    us = np.arange(u0, u1 + 0.01, a.dx)
+    vstep = -a.dy if v1 < v0 else a.dy
+    vs = np.arange(v0, v1 + vstep * 0.01, vstep)
+    head = "".join(("|" if int(u) % 100 == 0 else " ") for u in us)
+    print("       " + head)
+    for v in vs:
+        row = []
+        for u in us:
+            x, y = int(round(c["X0"] + c["sx"] * u)), int(round(c["Y0"] - c["sy"] * v))
+            if 1 <= x < w - 1 and 1 <= y < h - 1:
+                px = np.median(arr[y - 1:y + 2, x - 1:x + 2].reshape(-1, 3), axis=0)
+                row.append(classify(px, pal))
+            else:
+                row.append(" ")
+        print(f"{v:6.0f} " + "".join(row))
+    print("       " + "".join(str(int(abs(u)) // 100) if int(u) % 100 == 0 else " " for u in us) + "   (|=every 100 cm, from %d)" % u0)
+
+
+if __name__ == "__main__":
+    main()

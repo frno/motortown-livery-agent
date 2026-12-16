@@ -1,0 +1,12 @@
+{
+  "name": "motortown-decal-tools",
+  "private": true,
+  "type": "module",
+  "description": "Headless 41shots livery editor preview for decal JSON files",
+  "scripts": {
+    "shot": "node shot.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

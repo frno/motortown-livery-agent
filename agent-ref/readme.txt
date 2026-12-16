@@ -1,0 +1,1 @@
+Folder for files for agent to use as reference which are not to be commited.

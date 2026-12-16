@@ -1,0 +1,140 @@
+---
+name: design-livery
+description: Design a themed MotorTown livery (decal JSON) for a given vehicleKey, test it in the 41shots livery editor headlessly, and save it under decals/. Use when the user asks for a new decal/livery/theme for a vehicle.
+---
+
+# Design a MotorTown livery
+
+The user gives a vehicle (for example `{"vehicleKey":"Longhorn_Rollback_UL","decal":{"decalLayers":[]}}`) and a theme. Produce a tested design, then tell the user which **base paint** to use in-game.
+
+## Output layout (required)
+
+```
+decals/<vehiclekey_lowercase>_<theme>/
+  generate.py          # source of truth; writes the JSON
+  <same-name>.json     # {"vehicleKey": ..., "decal": {"decalLayers": [...]}}
+  preview/             # screenshots from tools/shot.mjs
+  README.md            # base paint (hex + RGB), contents table, usage, measured coordinates
+```
+
+Base new designs on `decals/longhorn_rollback_ul_jul/generate.py`, which has the `add`/`top`/`side` helpers. The setup is documented in `decals/README.md`.
+
+## Hard rules
+
+- **Max 30 layers.** Assert this in `generate.py`.
+- Layers later in the list draw **on top**.
+- Use `flags: 12` and `coverage: 1` unless you have a reason not to.
+- Write user-facing text (READMEs, replies) in **English**.
+
+## Preview / test loop
+
+```bash
+cd decals/tools && npm install --no-bin-links    # once; the Windows mount has no symlinks
+cd ../<design> && python3 generate.py
+node ../tools/shot.mjs <name>.json preview/<prefix> '#RRGGBB'   # body colour = planned base paint
+```
+
+- `shot.mjs` imports the design into https://41shots.cc/livery/, sets the preview body colour, turns guides off, and saves `_page.png` (3D) plus `_Left/_Right/_Front/_Back/_Top.png`.
+- A run takes about 1–4 minutes. Use a long `initial_wait` (around 300 s).
+- **Never run two renders at the same time.** Concurrent WebGL instances crash the browser.
+- A cyan-highlighted shape in the shots is the editor's selected layer, not a bug in the design.
+- Always pass the body colour. On the default yellow, gold decals disappear.
+- To inspect details, crop the images (for example with `sharp`). The full-size orthographic shots are small.
+
+## Calibrating a new vehicle
+
+Before designing, place large number decals (`Numbers_01_*`, scale 0.3, contrasting colours) on a grid and render them:
+
+- sides: yaw 90 and yaw 270, x in −400..400, y in 0..300
+- top: pitch 270, yaw 0, y in −400..700, x ±100
+
+Read the screenshots and write the measured ranges into the design README.
+
+A proven 4-step recipe is in `decals/reference/Golima_Semi/calib/calib1-4.py`. Copy it and change `VEHICLE`:
+1. Paint every surface in its own colour and draw a grid.
+2. Add markers to check orientation.
+3. Draw colour-coded stripes for scale and origin. Measure them with `tools/fitstripes.py <png> cols|rows red=-600 green=-500 ...`.
+4. Paint each projection alone to see where it leaks.
+
+Queue several renders with `tools/render_queue.ps1 <dir> '#151515' a.json:pa b.json:pb` (it runs them one at a time and writes `queue.done`). Then add the vehicle to `CALS` in `tools/gridview.py`.
+
+## Coordinate conventions (from Longhorn calibration; verify per vehicle)
+
+- **Position x** is the viewer's right when looking along the projection:
+  - yaw 90 (left side): `x = -fwd`
+  - yaw 270 (right side): `x = +fwd`
+  - y is height.
+- **Top** (pitch 270, yaw 0): y negative = forward, x positive = vehicle's right side.
+- **Front:** yaw 180.
+- **Scale:** `decalScale 1` ≈ 230 units. Numbers at 0.12 are too small to see in screenshots.
+- `roll` rotates the decal. `stretch` changes the aspect ratio. For a snowflake, use 3 thin rectangles (`stretch 0.09`) at roll 0/60/120.
+- Side projections can bleed onto racks, mirrors and exhausts. Check both sides separately, because they are often asymmetric.
+- **Rectangles:** the native rectangle is about 230 × 115 per scale unit, and `stretch` narrows the *native x axis* (before roll).
+  - For a long band along the vehicle seen from the top, use roll 0 with a big scale and low stretch, for example scale 2.4 and stretch 0.09.
+  - roll 90 with low stretch gives a wide band *across* the vehicle instead.
+- **Triangles:** `012-triangle` at roll 0 seen from the top points toward the **rear**. Use roll 180 to point it forward.
+- A top-projected band also continues down the front face (hood → grille → bumper). This is great for "ribbon on a present" looks.
+- Large side shapes (scale above 1) whitewash fenders and the bed front. Keep the height with stretch around 0.5 and check against the door handle.
+- Glass parts (windows, roof hatch) do not take decals.
+- Design advice: one clear idea per surface reads better than small icons. Small leaf/berry clusters read as blobs at game distance.
+
+## Atlas_8x4_Dump (measured; see `decals/atlas_8x4_dump_cyberpunk/`)
+
+Full table: `decals/reference/Atlas_8x4_Dump/COORDINATES.md`. Write a `COORDINATES.md` like it for each new vehicle.
+
+- Side views are about 1.7 px/cm. Ground y=0, bed top y≈294, cab roof y≈315, cab window y≈209-279 (no decals).
+- Extents: cab front x≈-443, cab rear x≈-211, bed rear x≈436 (left side yaw 90: x = -fwd).
+- Bed side panel upper band is y≈203-294. Fenders sit below y≈129. The "scm" badge is at x≈-146..-82, y≈190.
+- Front (yaw 180): bumper y≈45-80 (±122), grille y≈107-167 (±103), cab front panel y≈180-200. Fog lamps at x≈±(86..110) are unpaintable.
+- Back (yaw 0): tailgate y≈130-297 (±125); unpaintable rects at x≈±(77..102), y≈175-230.
+- Top (pitch 270): bed floor y≈-155..+430, x ±80. Keep floor lines ending before y≈400 (the tailgate catches them). Floor text needs `x=0, y>0` with roll 0 (x/y swap gives a wrong ring).
+
+## Golima_Semi (measured; see `decals/reference/Golima_Semi/COORDINATES.md`)
+
+Long-nose 6x4 tractor with a sleeper. Use `gridview.py ... --vehicle Golima_Semi`.
+
+- **Origin x=0 is on the chassis ~1.5 m behind the sleeper**, so almost everything paintable is at negative x (yaw 90).
+- Sides (yaw 90): hood x≈-600..-470 (y 130..224), cab/door x≈-420..-310 (y 120..295, window y≈228-272), sleeper x≈-300..-150 (y 120..320). Air cleaner x≈-470..-420 and exhaust stack x≈-320..-300 are unpaintable.
+- Good full-length band height: y≈130-220 (shared by hood, door and sleeper).
+- **Back (yaw 0) paints nothing.** The sleeper rear wall is painted by the side projections (each side covers its half).
+- **Front (yaw 180) leaks ~340 cm back** (hood sides, cab sides, cab roof, sleeper front). Grille and bumper are unpaintable. Put front layers after the sides and keep them narrow (±135, y<145, for the fender fronts only).
+- Top (pitch 270): hood y≈-600..-450, cab roof y≈-420..-310, sleeper roof y≈-300..-160. With roll 0, width = x and length = y.
+- Order: sides → top → narrow front.
+
+## Trailer_Tanko40 (measured; see `decals/reference/Trailer_Tanko40/COORDINATES.md`)
+
+Three-axle cylindrical tank trailer. Use `gridview.py ... --vehicle Trailer_Tanko40`.
+
+- Origin x=0 is mid-tank. Tank sides (yaw 90): x≈-600..+650, y≈145..395. Flat middle zone: x -560..+600, y 160..380. Best full-length band: y≈200–340.
+- The "scm" cabinet sits at x≈-540..-410, y 145..250 on both sides. A pipe at the bottom rear (x>+100) hides y<165.
+- End caps (yaw 180/0) are circles, radius ≈123 cm, centred at y≈270. The rear ladder at x≈+47..+90 is unpaintable.
+- **End-cap layers wider than ±90 leak onto half of a tank side (to x=0).** Keep them within ±90, or draw the side layers after them.
+- Top (pitch 270): top y uses the same numbers as side x. Dark walkway grates at x ±(55..95) are unpaintable; the paintable centre strip is x ±50. Manholes are at y≈-315, +40, +390. Top bands wider than ±60 wrap down the sides.
+- Order: end caps (±90) → sides → narrow top.
+
+## Technique lessons
+
+- **Band length:** `stretch = L / (230 * scale)`. Scale gives thickness: `scale = T / 115`. Stretch is not the total length.
+- **Flags 14** mirror to the opposite side geometrically: front stays front, so arrows and symmetric shapes work. Cluster rule: left side uses `CL+du`, right side `-CL+du`.
+- **Chevron_01:** points down at roll 0. In the left view roll 270 points forward.
+- **Slashes:** `RECT` with roll 70, scale .12, stretch 5 gives clean "/" speed bars.
+- **Glitch text:** the same word twice, a magenta copy offset about 3 px under a cyan one.
+- **Word decals are full width** (≈230×scale). Thin-font words (such as eXport) look dim; use a bright colour like yellow.
+- **Rendering:** `cd decals/tools && node shot.mjs <json> <outPrefix> '#bodycolor'` takes 3-5 minutes. Run it in the background and wait. Never run two at once. The preview body colour must equal the planned base paint.
+- **Side bleed:** side decals project through the truck and leave small stripes on interior walls. Accept them as minor.
+- Always `assert len(layers) <= 30` in `generate.py`.
+
+## Useful decal keys
+
+The full list comes from the palette in 41shots (`#palette [title]`). **A full scrape is stored in `decals/reference/decal_catalog/`** (`README.md`, `catalog.json`, contact sheets in `sheets/`). Read it before designing.
+
+- **The game has no letter decals, only whole word decals** (`Recycling_Recycle_39` TRANSPORT, `_40` SERVICE, `_41` LOGISTICS, `_42` EXPRESS, `_23` DISTRICT, `_37` RECOVERY, and more). Company names are built from these, from the editor's Words tab, or from shapes.
+
+- **Shapes:** `GeomShape_01_001-circle`, `002-rectangle`, `003-star` (6-pointed), `008-ellipse`, `009-star` (5-pointed), `011-square`, `012-triangle`, `021-star` (8-pointed burst), `023-ring`, `025-heart`
+- **Halloween:** `Halloween_Bat01`, `Cat01`, `Ghost01`, `Pumpkin01`, `Skull01`, `Tree01` (a bare tree, which also works as a winter tree)
+- **RPG** (full-colour icons; tint changes them): `RPG_01_038-cold` (snowflake), `147-deer`, `040-lightning`, and more
+- **Others:** `Ornament_0X_0YY-ornament` (tribal swirls), `Flame_01_FlameNN`, `Numbers_01_*`, `Recycling_Recycle_*` (text)
+
+## Finish
+
+Report the base paint (hex + RGB) and summarise the motifs, with the layer count, to the user.
