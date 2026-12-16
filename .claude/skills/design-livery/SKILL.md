@@ -160,3 +160,5 @@ The full list comes from the palette in 41shots (`#palette [title]`). **A full s
 Report the base paint (hex + RGB) and summarise the motifs, with the layer count, to the user.
 
 Before you report, update the knowledge files: new lessons go in this skill, coordinates go in `COORDINATES.md`, and the Vehicle registry and Design index go in `/AGENTS.md`. Tell the user which ones you updated.
+
+- **Block letters from shapes (acdc, Dec. 2026):** build A from `GeomShape_01_012-triangle` (bbox 0.96 x 0.83 of 230*scale) with a black triangle notch and a bar; C and D from a rectangle with a black counter rectangle on top. Text must NOT use flags 14 (it would read backwards), so write separate left (yaw 90) and right (yaw 270) layer sets with the order reversed on the right. A bolt = slanted rect (roll = angle) + triangle; the RPG_01_040..045 'lightning' decals are purple swirls, not bolts.

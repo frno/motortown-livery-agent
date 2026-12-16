@@ -90,6 +90,7 @@ decals/
 | `longhorn_rollback_ul_jul` | Longhorn_Rollback_UL | Christmas | `#8C0A14` | `longhorn_rollback_ul_jul.json` (30) |
 | `atlas_8x4_dump_cyberpunk` | Atlas_8x4_Dump | Cyberpunk "OEDO LOGISTICS" | `#0B0B12` | `atlas_8x4_dump_cyberpunk.json` (29) |
 | `atlas_8x4_dump_neon_horizon` | Atlas_8x4_Dump | Synthwave | `#120A2A` | `atlas_8x4_dump_neon_horizon.json` (30) |
+| `golima_semi_acdc` | Golima_Semi | AC/DC logo (AC + bolt + DC) | `#0A0A0C` | `golima_semi_acdc.json` (30) |
 | `golima_semi_freedom250` | Golima_Semi | Red/white/blue stripes | `#F5F6F2` | `golima_semi_freedom250_v2.json` (20) |
 | `golima_semi_gulf` | Golima_Semi | Gulf racing | `#8EC3E6` | `golima_semi_gulf.json` (18) |
 | `golima_semi_skrik` | Golima_Semi | "The Scream" (portrait) | `#2A4A8C` | `golima_semi_skrik_v2.json` (25) |
@@ -114,7 +115,7 @@ only, so no `gridview.py` support. `—` = not available.
 | vehicleKey | Type | Status | Coordinates doc | `CALS` | Calib scripts | Designs | Top gotchas |
 |---|---|---|---|---|---|---|---|
 | `Atlas_8x4_Dump` | 8x4 dump truck | full | `decals/reference/Atlas_8x4_Dump/COORDINATES.md` | yes | `reference/Atlas_8x4_Dump/calib/calib1-4.py` | cyberpunk, neon_horizon | Cab glass y≈209-279; fog lamps and tailgate rects unpaintable; floor lines must end before y≈400 |
-| `Golima_Semi` | 6x4 long-nose tractor with sleeper | full | `decals/reference/Golima_Semi/COORDINATES.md` | yes | `reference/Golima_Semi/calib/calib1-4.py` (template for new vehicles) | freedom250, gulf, skrik | Origin is behind the sleeper (everything is at negative x); back (yaw 0) paints nothing; front leaks ~340 cm back |
+| `Golima_Semi` | 6x4 long-nose tractor with sleeper | full | `decals/reference/Golima_Semi/COORDINATES.md` | yes | `reference/Golima_Semi/calib/calib1-4.py` (template for new vehicles) | freedom250, gulf, skrik, acdc | Origin is behind the sleeper (everything is at negative x); back (yaw 0) paints nothing; front leaks ~340 cm back |
 | `Trailer_Tanko40` | 3-axle tank trailer | full | `decals/reference/Trailer_Tanko40/COORDINATES.md` | yes | `reference/Trailer_Tanko40/calib/calib1,3,4,5.py` | freedom250, gulf, skrik | End-cap layers wider than ±90 leak onto the sides; top paintable strip is only x ±50 |
 | `Longhorn_Rollback_UL` | 6x4 day-cab rollback (flatbed) tow truck | full | `decals/reference/Longhorn_Rollback_UL/COORDINATES.md` | yes | `reference/Longhorn_Rollback_UL/calib/calib1,3,4,5.py` | jul | Origin at deck front (cab at negative x); right exhaust at forward +95..+120; deck side is a 15 cm strip; side layers paint the deck floor; back (yaw 0) useless |
 
