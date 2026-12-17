@@ -1,7 +1,7 @@
 """Shows a 41shots screenshot as a grid in decal coordinates (cm).
 
   python gridview.py <image.png> <view> --palette "c=#00d6e6,M=#ff2a8a,..." [--dx 10] [--dy 8]
-                     [--vehicle Atlas_8x4_Dump|Golima_Semi|Trailer_Tanko40|Longhorn_Rollback_UL]
+                     [--vehicle Atlas_8x4_Dump|Golima_Semi|Trailer_Tanko40|Longhorn_Rollback_UL|Lamas|Atlas_6x2_Flatbed]
                      (default: Atlas_8x4_Dump)
 
 view: left | right | front | back | top
@@ -69,6 +69,17 @@ CALS = {
         "front": dict(X0=874.5, sx=5.38, Y0=1200, sy=5.14, u=(-80, 80), v=(150, 30)),
         "back":  dict(X0=874.5, sx=5.42, Y0=1220, sy=5.38, u=(-80, 80), v=(200, 30)),
         "top":   dict(X0=876.0, sx=-4.05, Y0=636.0, sy=4.17, u=(-175, 180), v=(80, -80)),
+    },
+    # Atlas_6x2_Flatbed (measured with decals/reference/Atlas_6x2_Flatbed/calib, Dec. 2026). Sides: fitted on
+    # stripes (deviation <= 4 px = 2-3 cm), left x=0 at px 847, right forward=0 at px 903. Front: fitted on the
+    # grille/bumper plane (y 30..320). Back: only the tailgate (y 118..209) paints. Top: 1.2247 px/cm along the
+    # bed; the cab roof reads ~25 cm too far forward (perspective).
+    "Atlas_6x2_Flatbed": {
+        "left":  dict(X0=847.0, sx=1.59, Y0=983.0, sy=1.58, u=(-470, 520), v=(330, 0)),
+        "right": dict(X0=903.0, sx=-1.60, Y0=983.0, sy=1.58, u=(-520, 470), v=(330, 0)),
+        "front": dict(X0=874.0, sx=2.727, Y0=1232.0, sy=2.79, u=(-140, 140), v=(320, 30)),
+        "back":  dict(X0=876.0, sx=2.79, Y0=1234.0, sy=2.79, u=(-140, 140), v=(215, 110)),
+        "top":   dict(X0=896.6, sx=-1.2247, Y0=658.7, sy=1.22, u=(-520, 540), v=(140, -140)),
     },
 
 }
