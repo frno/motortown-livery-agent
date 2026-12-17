@@ -139,6 +139,17 @@ Small panel van (cab, sliding door, tailgate). Use `gridview.py ... --vehicle La
 - Back (yaw 0) paints the tailgate **and streaks along both sides from the rear to x=0**. Front (yaw 180) only leaks onto the hood corners/A-pillars, not the doors.
 - Postman Pat design: `decals/lamas_postman_pat/` (red `#D6202A`).
 
+## Atlas_6x2_Flatbed (measured; see `decals/reference/Atlas_6x2_Flatbed/COORDINATES.md`)
+
+6x2 flat-front cab with a long drop-side flatbed. Use `gridview.py ... --vehicle Atlas_6x2_Flatbed`. Designs: `decals/atlas_6x2_flatbed_offroad_service/` (yellow `#E6B422`), `decals/atlas_6x2_flatbed_rural_delivery/` (green `#1F5A32`).
+
+- Origin x=0 is on the bed, ~190 cm behind the cab. Left side (yaw 90, x = -forward): cab/bumper x -437..-190, bed side x -190..+505. **The bed side is the big flat surface: y 119..209 (695 x 90 cm).** Cab roof y≈311, cab window y 213..282 (glass).
+- **Right-side exhaust stack** at forward +205..+230 is unpaintable. Put right-side text at forward ≥ 235.
+- Front (yaw 180) paints the whole front face (roof edge, hood panel, grille bars, bumper) and does not reach the doors. **Back (yaw 0) paints the tailgate and streaks along both bed sides from the rear to x≈-190** (not the cab). Use only a tailgate band in the same colour as the side skirt.
+- Top (pitch 270): cab roof y -413..-243 (x ±105), bed floor y -180..+495 (x ±111). A top band over the roof wraps down the cab front face. Side layers also paint the bed floor and the roof, so draw top layers after the sides.
+- Order: front → back → sides → top → roof details.
+
+
 ## Technique lessons
 
 - **Cutting letters out of word decals (lamas_postman_pat, Dec. 2026):** draw the word, then cover the unwanted letters with `GeomShape_01_002-rectangle` in the exact BASE PAINT colour. Pick words that start with (or contain) the letter: P = SEOGUIPO (`Recycle_29`), S = SERVICE (`_40`), T = TRANSPORT (`_39`), O = squeezed `GeomShape_01_007-ring`. Place glyphs from the thumbnail pixel columns in `decal_catalog/thumbs`: a 128 px column is `230*1.09*scale/128` cm wide and cap height is `0.97*230*scale*rows/128` (measured in renders; plain 230*scale put S/T 5-10 cm off). The cover colour must equal the base paint, so the design only works on that base. Draw covers before badges.
@@ -154,6 +165,9 @@ Small panel van (cab, sliding door, tailgate). Use `gridview.py ... --vehicle La
 - **Rendering:** `cd decals/tools && node shot.mjs <json> <outPrefix> '#bodycolor'` takes 3-5 minutes. Run it in the background and wait. Never run two at once. The preview body colour must equal the planned base paint.
 - **Side bleed:** side decals project through the truck and leave small stripes on interior walls. Accept them as minor.
 - Always `assert len(layers) <= 30` in `generate.py`.
+- **Word decal sizes (atlas_6x2_flatbed_offroad_service, Dec. 2026):** on the Atlas flatbed bed side (90 cm tall), `Recycling_Recycle_40` SERVICE at scale 0.75 spans ~250 cm, `_37` RECOVERY at 0.85 spans ~280 cm. A door panel only ~85 cm wide needs scale ≤ 0.28 (0.34 ran into the cab edge). Write text separately for both sides (right = -X, no flags 14).
+- **Two words side by side (atlas_6x2_flatbed_rural_delivery, Dec. 2026):** bold word decals (`_23` DISTRICT, `_42` EXPRESS) render ~1.04 × 230 × scale wide, more than the thumbnail bbox (0.91) suggests. At scale 0.8 with centres 185 cm apart the words touched. Scale 0.72 with centres ±95 leaves an ~18 cm gap and fits the front part of the Atlas bed (forward -181..+181, clear of the right exhaust). Cap height ≈ 0.17 × 230 × scale.
+- **Mini landscape scenes from shapes (rural_delivery):** `012-triangle` = mountains/pine trees (height = 0.83·230·s, width = 0.96·230·s·stretch), a smaller cream triangle on top = snow cap, square + red triangle = house, circle = sun. Use flags 14 so the scene is mirrored to the same end of the vehicle on the other side. 11 layers give a readable scene in a 250 × 60 cm area.
 
 ## Useful decal keys
 

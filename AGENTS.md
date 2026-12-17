@@ -80,6 +80,7 @@ decals/
     Golima_Semi/               # COORDINATES.md, calib/ (calib1-5 .py/.json + renders)
     Trailer_Tanko40/           # COORDINATES.md, calib/
     Longhorn_Rollback_UL/      # COORDINATES.md, calib/
+    Atlas_6x2_Flatbed/         # COORDINATES.md, calib/ (calib1,3,4,5)
   <vehiclekey_lowercase>_<theme>/   # one design per folder (see the index)
 ```
 
@@ -98,6 +99,8 @@ decals/
 | `trailer_tanko40_gulf` | Trailer_Tanko40 | Matches golima gulf | `#8EC3E6` | `trailer_tanko40_gulf.json` (13) |
 | `trailer_tanko40_skrik` | Trailer_Tanko40 | "The Scream" (landscape) | `#2A4A8C` | `trailer_tanko40_skrik_v2.json` (25) |
 | `lamas_postman_pat` | Lamas | Postman Pat post van (red, gold stripe, "POST" cut from word decals, Jess the cat) | `#D6202A` | `lamas_postman_pat.json` (26) |
+| `atlas_6x2_flatbed_offroad_service` | Atlas_6x2_Flatbed | Offroad service/recovery truck (yellow, charcoal skirt, chevrons, mud, SERVICE/RECOVERY) | `#E6B422` | `atlas_6x2_flatbed_offroad_service.json` (24) |
+| `atlas_6x2_flatbed_rural_delivery` | Atlas_6x2_Flatbed | Green rural delivery truck "DISTRICT EXPRESS" (remote landscape with house, heart badge) | `#1F5A32` | `atlas_6x2_flatbed_rural_delivery.json` (25) |
 
 
 - Tractor + trailer pairs (`golima_semi_X` / `trailer_tanko40_X`) share the palette and base paint.
@@ -121,6 +124,8 @@ only, so no `gridview.py` support. `—` = not available.
 | `Trailer_Tanko40` | 3-axle tank trailer | full | `decals/reference/Trailer_Tanko40/COORDINATES.md` | yes | `reference/Trailer_Tanko40/calib/calib1,3,4,5.py` | freedom250, gulf, skrik | End-cap layers wider than ±90 leak onto the sides; top paintable strip is only x ±50 |
 | `Longhorn_Rollback_UL` | 6x4 day-cab rollback (flatbed) tow truck | full | `decals/reference/Longhorn_Rollback_UL/COORDINATES.md` | yes | `reference/Longhorn_Rollback_UL/calib/calib1,3,4,5.py` | jul | Origin at deck front (cab at negative x); right exhaust at forward +95..+120; deck side is a 15 cm strip; side layers paint the deck floor; back (yaw 0) useless |
 | `Lamas` | Small panel van (cab + sliding door + tailgate) | full | `decals/reference/Lamas/COORDINATES.md` | yes | `reference/Lamas/calib/calib1-4.py` | postman_pat | Origin mid-body (nose x -168, rear +174); wheel arches below y 63; dark side moulding y 82..88 unpaintable; back (yaw 0) streaks along both sides to x 0; front only leaks onto hood corners |
+| `Atlas_6x2_Flatbed` | 6x2 flat-front cab + long drop-side flatbed | full | `decals/reference/Atlas_6x2_Flatbed/COORDINATES.md` | yes | `reference/Atlas_6x2_Flatbed/calib/calib1,3,4,5.py` | offroad_service, rural_delivery | Origin on the bed (cab at negative x, bed x -190..+505); bed side y 119..209; right exhaust stack at forward 205..230 unpaintable; back (yaw 0) paints the tailgate AND streaks along both bed sides; a top band wraps down the cab front |
+
 
 
 Summaries of each vehicle are also in `SKILL.md` ("## <Vehicle>" sections). The registry says *what
