@@ -149,6 +149,17 @@ Small panel van (cab, sliding door, tailgate). Use `gridview.py ... --vehicle La
 - Top (pitch 270): cab roof y -413..-243 (x ±105), bed floor y -180..+495 (x ±111). A top band over the roof wraps down the cab front face. Side layers also paint the bed floor and the roof, so draw top layers after the sides.
 - Order: front → back → sides → top → roof details.
 
+## Kira_Box (measured; see `decals/reference/Kira_Box/COORDINATES.md`)
+
+2-axle cab-over box truck. Use `gridview.py ... --vehicle Kira_Box`. Other Kira keys (unmeasured): `Kira_Flatbed`, `Kira_Tanker`, `Kira_Van`, `Kira_RollbackTow`. Design: `decals/kira_box_oda/` (orange `#F39A2B`).
+
+- Origin x=0 is on the box, ~115 cm behind its front wall. Left side (yaw 90, x = -forward): cab x -268..-115 (window y 150..230 glass), **box side x -115..+298, y 91..330 (413 x 239 cm, flat)**. Side scale 2.59 px/cm.
+- **Side layers starting ahead of x≈-100 also paint the box front face above the cab**; side layers past x≈+295 wrap onto the rear doors. Keep box-side art within x -100..+290.
+- Back (yaw 0) paints the rear doors (x ±110, y 95..327) and does **not** leak onto the sides. The door split (x≈0) and locking bars (x≈±(5..20)) are drawn over decals. A big centred logo still reads well across both doors (v4 "oda" at x-height 50, x -90..+90, y 180..255, between the hinge brackets at y≈132/288; the user wanted it big like the real truck). Small art fits on one door.
+- Front (yaw 180) paints the cab front panel, A-pillars, roof visor and the box front face above the cab; it wraps slightly onto the cab corners.
+- Top (pitch 270): box roof y -115..+298 (x ±112), cab roof ≈ y -230..-130. Top layers wrap down the front faces.
+- Order: sides → top → back → front.
+
 
 ## Technique lessons
 
@@ -167,6 +178,8 @@ Small panel van (cab, sliding door, tailgate). Use `gridview.py ... --vehicle La
 - Always `assert len(layers) <= 30` in `generate.py`.
 - **Word decal sizes (atlas_6x2_flatbed_offroad_service, Dec. 2026):** on the Atlas flatbed bed side (90 cm tall), `Recycling_Recycle_40` SERVICE at scale 0.75 spans ~250 cm, `_37` RECOVERY at 0.85 spans ~280 cm. A door panel only ~85 cm wide needs scale ≤ 0.28 (0.34 ran into the cab edge). Write text separately for both sides (right = -X, no flags 14).
 - **Two words side by side (atlas_6x2_flatbed_rural_delivery, Dec. 2026):** bold word decals (`_23` DISTRICT, `_42` EXPRESS) render ~1.04 × 230 × scale wide, more than the thumbnail bbox (0.91) suggests. At scale 0.8 with centres 185 cm apart the words touched. Scale 0.72 with centres ±95 leaves an ~18 cm gap and fits the front part of the Atlas bed (forward -181..+181, clear of the right exhaust). Cap height ≈ 0.17 × 230 × scale.
+- **Lower-case wordmarks from shapes (kira_box_oda, Dec. 2026):** geometric sans letters: o = `GeomShape_01_007-ring` (outer diameter 0.969·230·scale, stroke 0.185 of the diameter), d/a = ring + a `RECT` stem of the same stroke on the ring's right edge (d stem 1.5× the x-height, a stem 1×). 2 layers per d/a, 1 per o. Rendered shapes come out ~1.10-1.12× their nominal size (measured on Kira_Box: a 20 cm square rendered 22 x 24 cm), so allow ~10 % extra spacing. See `oda()` in `decals/kira_box_oda/generate_v2.py`.
+- **Fruit from shapes (kira_box_oda v3, Dec. 2026; helpers `apple`/`cherries`/`strawberry`/`bar`/`oval` in `decals/kira_box_oda/generate_v3.py`):** apple = 2 overlapping circles offset ±0.32 r (gives the dip) + bar stem + ellipse leaf + light ellipse highlight + offset darker circle as shadow (6 layers). Cherries = 2 circles + 2 thin rotated `RECT` bars from one joint + ellipse leaf (5). Strawberry = `025-heart` at roll 0 (point down) + `009-star` calyx (2). At stretch 1 the heart reads as a heart; stretch 0.78 helps a little. Seeds would make it clearer if layers allow. Halved figs (concentric circles) read as targets even with a neck, and the user preferred simple whole fruit.
 - **Mini landscape scenes from shapes (rural_delivery):** `012-triangle` = mountains/pine trees (height = 0.83·230·s, width = 0.96·230·s·stretch), a smaller cream triangle on top = snow cap, square + red triangle = house, circle = sun. Use flags 14 so the scene is mirrored to the same end of the vehicle on the other side. 11 layers give a readable scene in a 250 × 60 cm area.
 
 ## Useful decal keys

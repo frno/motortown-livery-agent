@@ -1,7 +1,8 @@
 """Shows a 41shots screenshot as a grid in decal coordinates (cm).
 
   python gridview.py <image.png> <view> --palette "c=#00d6e6,M=#ff2a8a,..." [--dx 10] [--dy 8]
-                     [--vehicle Atlas_8x4_Dump|Golima_Semi|Trailer_Tanko40|Longhorn_Rollback_UL|Lamas|Atlas_6x2_Flatbed]
+                     [--vehicle Atlas_8x4_Dump|Golima_Semi|Trailer_Tanko40|Longhorn_Rollback_UL|Lamas|Atlas_6x2_Flatbed|
+                                Kira_Box]
                      (default: Atlas_8x4_Dump)
 
 view: left | right | front | back | top
@@ -80,6 +81,18 @@ CALS = {
         "front": dict(X0=874.0, sx=2.727, Y0=1232.0, sy=2.79, u=(-140, 140), v=(320, 30)),
         "back":  dict(X0=876.0, sx=2.79, Y0=1234.0, sy=2.79, u=(-140, 140), v=(215, 110)),
         "top":   dict(X0=896.6, sx=-1.2247, Y0=658.7, sy=1.22, u=(-520, 540), v=(140, -140)),
+    },
+    # Kira_Box (measured with decals/reference/Kira_Box/calib, Dec. 2026). Cab-over box truck, origin on the box
+    # (box x -115..+298 left numbers). Sides: fitted on stripes (deviation <= 4 px = 1.5 cm). Front: strong
+    # perspective, fitted on the cab front panel plane (3.42 px/cm, valid y 60..230); the box front face above the
+    # cab is ~1.4 m further back (2.46 px/cm, Y0 ~1060 there). Back: rear doors (3.49 px/cm).
+    # Top: fitted on the box roof; the cab roof is lower and reads ~50 cm short (perspective).
+    "Kira_Box": {
+        "left":  dict(X0=862.7, sx=2.592, Y0=1085.2, sy=2.6075, u=(-280, 320), v=(340, 0)),
+        "right": dict(X0=883.0, sx=-2.57, Y0=1085.2, sy=2.6075, u=(-280, 320), v=(340, 0)),
+        "front": dict(X0=874.5, sx=3.42, Y0=1220.7, sy=3.42, u=(-110, 110), v=(240, 40)),
+        "back":  dict(X0=874.5, sx=3.50, Y0=1232.7, sy=3.49, u=(-120, 120), v=(335, 85)),
+        "top":   dict(X0=886.4, sx=-2.588, Y0=634.1, sy=2.606, u=(-230, 310), v=(120, -120)),
     },
 
 }
